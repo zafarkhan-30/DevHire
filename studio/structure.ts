@@ -10,7 +10,13 @@ export const structure: StructureResolver = (S) =>
       S.listItem().title("E-books").child(S.documentTypeList("ebook").title("E-books")),
       S.divider(),
       S.listItem().title("Landing pages").child(S.documentTypeList("landingPage").title("Landing pages")),
-      S.listItem().title("Edit existing pages").child(S.documentTypeList("pageOverride").title("Edit existing pages")),
+      S.listItem()
+        .title("Edit existing pages")
+        .child(
+          S.documentTypeList("pageOverride")
+            .title("Edit existing pages")
+            .defaultOrdering([{ field: "title", direction: "asc" }]),
+        ),
       S.divider(),
       S.listItem().title("Redirects").child(S.documentTypeList("redirect").title("Redirects")),
     ]);

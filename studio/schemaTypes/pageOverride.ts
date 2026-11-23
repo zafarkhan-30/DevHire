@@ -10,6 +10,12 @@ export const pageOverride = defineType({
   type: "document",
   fields: [
     defineField({
+      name: "title",
+      title: "Page name",
+      type: "string",
+      description: "Name of the page for reference in the CMS (e.g. 'About Us' or 'Hire React Developers').",
+    }),
+    defineField({
       name: "path",
       title: "Page address",
       type: "string",
@@ -28,5 +34,13 @@ export const pageOverride = defineType({
     }),
     defineField({ name: "seo", type: "seo" }),
   ],
-  preview: { select: { title: "path", subtitle: "heroTitle" } },
+  preview: {
+    select: { title: "title", subtitle: "path" },
+    prepare({ title, subtitle }) {
+      return {
+        title: title || subtitle || "Untitled Page",
+        subtitle: title && subtitle ? subtitle : undefined,
+      };
+    },
+  },
 });
