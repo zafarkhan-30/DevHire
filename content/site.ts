@@ -107,6 +107,7 @@ export const megaMenus: MegaMenu[] = [
           { label: "MVP Development", href: "/service/mvp-development/" },
           { label: "AI And Automation", href: "/service/ai-automation/" },
           { label: "Custom AI Assistant", href: "/solutions/custom-ai-assistant-development/" },
+          { label: "Free Discovery Sprint", href: "/discovery-sprint/" },
         ],
       },
       {
@@ -142,7 +143,10 @@ export const megaMenus: MegaMenu[] = [
     label: "Pricing",
     title: "Pricing",
     intro: "Clear prices in rupees. Pay per hire, for a bundle of hires or by the month.",
-    quickLinks: [{ label: "Pricing Overview", href: "/pricing/" }],
+    quickLinks: [
+      { label: "Pricing Overview", href: "/pricing/" },
+      { label: "Free Discovery Sprint", href: "/discovery-sprint/" },
+    ],
     featured: {
       title: "Calculate Your Costs",
       text: "Compare in-house, freelance and dedicated costs using your own numbers. No email needed.",
