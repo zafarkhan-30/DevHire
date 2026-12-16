@@ -44,6 +44,9 @@ export function NewsletterForm() {
       <button type="submit" className="btn btn--primary" disabled={status === "sending"}>
         {status === "sending" ? "Sending…" : footer.newsletter.button}
       </button>
+      <p className="newsletter__note">
+        One email a month. No spam, and you can unsubscribe at any time. See our <a href="/privacy-policy/">Privacy Policy</a>.
+      </p>
       <p className="newsletter__status" role="status">
         {status === "done" ? "Thanks. You are on the list." : null}
         {status === "error" ? "Something went wrong. Please try again." : null}

@@ -108,7 +108,11 @@ const h2 = (text: string) => `<h2 style="margin:28px 0 12px;font-family:${FONT};
 
 // Sent to SyntecHire for every submission.
 // crm: true when the lead reached Zoho CRM, false when Zoho refused it, null when the CRM is not connected.
-export function leadAlert(lead: Lead, { confirmed = false, crm = null as boolean | null, receivedAt = new Date() } = {}) {
+// list: the same for a newsletter signup and the Brevo list.
+export function leadAlert(
+  lead: Lead,
+  { confirmed = false, crm = null as boolean | null, list = null as boolean | null, receivedAt = new Date() } = {},
+) {
   const form = formName(lead.type);
   const who = lead.name || lead.email;
   const newsletter = lead.type === "newsletter";
@@ -126,7 +130,7 @@ export function leadAlert(lead: Lead, { confirmed = false, crm = null as boolean
     preheader: `${form} · ${who}${lead.company ? ` · ${lead.company}` : ""}`,
     eyebrow: newsletter ? "Newsletter" : "New lead",
     title: newsletter ? "New newsletter subscriber" : `${form} enquiry`,
-    body: `${p(`Received ${escapeHtml(when)} IST${lead.page ? ` from <strong>${escapeHtml(lead.page)}</strong>` : ""}. ${confirmed ? "The visitor has been sent a confirmation email." : "No confirmation email reached the visitor, so reply to them directly."}${crm === true ? " Saved to Zoho CRM." : crm === false ? " <strong>Not saved to Zoho CRM</strong>: add this lead by hand." : ""}`)}
+    body: `${p(`Received ${escapeHtml(when)} IST${lead.page ? ` from <strong>${escapeHtml(lead.page)}</strong>` : ""}. ${confirmed ? "The visitor has been sent a confirmation email." : "No confirmation email reached the visitor, so reply to them directly."}${crm === true ? " Saved to Zoho CRM." : crm === false ? " <strong>Not saved to Zoho CRM</strong>: add this lead by hand." : ""}${list === true ? " Added to the Brevo newsletter list." : list === false ? " <strong>Not added to the Brevo list</strong>: add this address by hand." : ""}`)}
 ${fieldTable(lead)}
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:24px"><tr>${actions.map((a) => `<td style="padding-right:10px">${a}</td>`).join("")}</tr></table>`,
     footer: `Sent by the ${site.name} website contact forms. Reply goes straight to the visitor.`,

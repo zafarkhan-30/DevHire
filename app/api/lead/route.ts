@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { site } from "@/content/site";
 import { leadAlert, logoAttachment, visitorConfirmation, type Lead } from "@/lib/email";
 import { sendToZoho, zohoConfigured } from "@/lib/zoho";
+import { addToBrevo } from "@/lib/brevo";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_FIELD = 2000;
@@ -40,13 +41,18 @@ async function sendEmail(key: string, email: { from: string; to: string[]; reply
 // Two emails go out: a confirmation to the visitor (best effort) and the lead alert to SyntecHire.
 // Only the lead alert decides success. Without a key or inbox the lead is only logged.
 async function deliver(lead: Lead): Promise<boolean> {
+  // Newsletter signups go into the Brevo list when it is configured (lib/brevo.ts), whether or not email alerts are set up.
+  // A Brevo failure never blocks the visitor: the email alert says so and the address can be added by hand.
+  const list = lead.type === "newsletter" ? await addToBrevo(lead) : null;
+
   const key = process.env.RESEND_API_KEY;
   const team = process.env.LEAD_TO_EMAIL?.split(",").map((address) => address.trim()).filter(Boolean) ?? [];
   if (!key || !team.length) {
     if (!warned) console.warn("[lead] RESEND_API_KEY or LEAD_TO_EMAIL not set; leads are logged only.");
     warned = true;
     console.info("[lead]", { type: lead.type ?? "lead", email: lead.email });
-    return true;
+    // Without email alerts, a newsletter signup only counts if Brevo saved it (or Brevo is not set up at all).
+    return list !== false;
   }
 
   const from = process.env.LEAD_FROM_EMAIL || `${site.name} <onboarding@resend.dev>`;
@@ -58,7 +64,7 @@ async function deliver(lead: Lead): Promise<boolean> {
   // The CRM call never blocks the visitor: if it fails, the email alert still goes out and says so.
   const crm = lead.type !== "newsletter" && zohoConfigured() ? await sendToZoho(lead) : null;
 
-  const alert = leadAlert(lead, { confirmed, crm });
+  const alert = leadAlert(lead, { confirmed, crm, list });
   return sendEmail(key, { from, to: team, replyTo: lead.email, ...alert });
 }
 

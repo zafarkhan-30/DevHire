@@ -806,6 +806,20 @@
   box-shadow: none;
 }
 
+.newsletter__note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: inherit;
+  opacity: 0.75;
+}
+
+.newsletter__note a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .newsletter__status {
   flex-basis: 100%;
   min-height: 20px;
