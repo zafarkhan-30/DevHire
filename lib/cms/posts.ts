@@ -23,7 +23,9 @@ type CmsPost = {
   seo?: { metaTitle?: string; description?: string; noindex?: boolean; canonical?: string; ogImage?: unknown };
 };
 
-const QUERY = `*[_type == $kind && defined(slug.current)]{
+// A post published with a future date stays hidden until that date, so posts can be scheduled
+// on Sanity's free plan: publish early, and the site shows it once the date passes (within about a minute).
+const QUERY = `*[_type == $kind && defined(slug.current) && (!defined(publishedAt) || dateTime(publishedAt) <= dateTime(now()))]{
   title, "slug": slug.current, excerpt, category,
   "date": publishedAt, "updated": updatedAt, author, tone, image, body, faqs, seo
 }`;
